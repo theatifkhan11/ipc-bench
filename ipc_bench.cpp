@@ -31,6 +31,8 @@ using u64 = uint64_t;
 
 static bool g_yield = false;
 
+void __builtin_ia32_pause();
+
 static inline void relax() {
     if (g_yield) { sched_yield(); return; }
 #if defined(__x86_64__)
